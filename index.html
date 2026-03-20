@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldRoute — Live Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ════════════════════════════════
+       SIDEBAR
+       ════════════════════════════════ -->
+  <div class="sidebar">
+
+    <div class="sb-brand">
+      <div class="sb-logo">📦 <span>Shield</span>Route</div>
+      <div class="sb-sub">PARAMETRIC INCOME INSURANCE</div>
+    </div>
+
+    <div class="sb-nav">
+      <div class="sb-section">Worker</div>
+      <div class="nav-item active"  onclick="show('overview')">  <span class="ni">🏠</span> Overview   </div>
+      <div class="nav-item"         onclick="show('policy')">    <span class="ni">📋</span> My Policy   </div>
+      <div class="nav-item"         onclick="show('payouts')">   <span class="ni">💸</span> Payouts     </div>
+
+      <div class="sb-section">Insurer</div>
+      <div class="nav-item"         onclick="show('triggers')">  <span class="ni">⚡</span> Live Triggers     </div>
+      <div class="nav-item"         onclick="show('simulator')"> <span class="ni">🎯</span> Payout Simulator  </div>
+      <div class="nav-item"         onclick="show('fraud')">     <span class="ni">🛡️</span> Fraud Queue       </div>
+      <div class="nav-item"         onclick="show('analytics')"> <span class="ni">📊</span> Analytics         </div>
+    </div>
+
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar">AS</div>
+        <div>
+          <div class="sb-uname">Arjun Sharma</div>
+          <div class="sb-urole">Amazon Flex · Pune</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /sidebar -->
+
+  <!-- ════════════════════════════════
+       MAIN AREA
+       ════════════════════════════════ -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-title" id="page-title">Overview</div>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <span class="status-dot"></span> 5 triggers active
+        </div>
+        <div class="trigger-alert" onclick="show('simulator'); runSim();">
+          ⚡ Flood alert — Hadapsar
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Page content ── -->
+    <div class="content">
+
+      <!-- ══════════════════════════════════════
+           PAGE 1 — OVERVIEW
+           ══════════════════════════════════════ -->
+      <div class="page active" id="page-overview">
+
+        <div class="alert-box alert-orange">
+          <div class="alert-icon">🌧️</div>
+          <div>
+            <div class="alert-title">Flash flood detected — Hadapsar zone (52mm rainfall)</div>
+            <div class="alert-text">
+              Your delivery zone has crossed the 45mm threshold. Payout of
+              <strong>₹810</strong> is being processed automatically. No action needed.
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric row -->
+        <div class="g4">
+          <div class="metric">
+            <div class="metric-label">Weekly Income Protected</div>
+            <div class="metric-val">₹3,000</div>
+            <div class="metric-sub metric-up">↑ Moderate tier active</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">This Week's Premium</div>
+            <div class="metric-val">₹49</div>
+            <div class="metric-sub" style="color:var(--sub)">Auto-debited Monday</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Earnings Protected YTD</div>
+            <div class="metric-val">₹4,260</div>
+            <div class="metric-sub metric-up">↑ 6 payouts this year</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Next Payout (pending)</div>
+            <div class="metric-val" style="color:var(--orange)">₹810</div>
+            <div class="metric-sub" style="color:var(--orange)">Processing now...</div>
+          </div>
+        </div>
+
+        <!-- Policy + Map -->
+        <div class="g2">
+          <div class="card">
+            <div class="card-title">Active Policy</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <div>
+                <div style="font-size:14px;font-weight:600;">Weekly Income Shield</div>
+                <div style="font-size:12px;color:var(--sub);margin-top:2px">Valid: Mar 17 – Mar 23, 2026</div>
+              </div>
+              <span class="badge b-green">Active</span>
+            </div>
+            <div style="margin-bottom:10px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+                <span style="color:var(--sub)">Weekly coverage used</span>
+                <span style="font-weight:600">₹810 / ₹3,000</span>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-fill" style="width:27%;background:var(--orange)"></div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin-top:14px">
+              <div><span style="color:var(--sub)">Tier</span><div style="font-weight:600;margin-top:2px">🟡 Moderate Risk</div></div>
+              <div><span style="color:var(--sub)">Premium</span><div style="font-weight:600;margin-top:2px">₹49 / week</div></div>
+              <div><span style="color:var(--sub)">Zone</span><div style="font-weight:600;margin-top:2px">Hadapsar, Pune</div></div>
+              <div><span style="color:var(--sub)">Platform</span><div style="font-weight:600;margin-top:2px">Amazon Flex</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Zone Risk Map</div>
+            <div class="map-ph">
+              <div class="map-pulse"></div>
+              <div class="map-center"></div>
+              <div style="position:absolute;bottom:14px;left:14px;font-size:11px;font-weight:600;color:var(--orange);background:rgba(255,107,53,.1);padding:4px 10px;border-radius:20px">
+                ⚠ Flood zone active
+              </div>
+              <div style="position:absolute;top:14px;right:14px;font-size:10px;color:var(--sub)">
+                Hadapsar · 5km polygon
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent payouts -->
+        <div class="card">
+          <div class="card-title">Recent Payout History</div>
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>Date</th><th>Trigger</th><th>Zone</th>
+                <th>Block Rate</th><th>Severity</th><th>Payout</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mar 20, 2026</td><td>🌧️ Flash Flood</td><td>Hadapsar, Pune</td>
+                <td>₹900</td><td>90%</td><td><strong>₹810</strong></td>
+                <td><span class="badge b-orange">Processing</span></td>
+              </tr>
+              <tr>
+                <td>Feb 14, 2026</td><td>🌫️ Severe AQI</td><td>Shivaji Nagar, Pune</td>
+                <td>₹850</td><td>55%</td><td><strong>₹467</strong></td>
+                <td><span class="badge b-green">Paid</span></td>
+              </tr>
+              <tr>
+                <td>Jan 28, 2026</td><td>🚧 Bandh</td><td>Hadapsar, Pune</td>
+                <td>₹900</td><td>100%</td><td><strong>₹900</strong></td>
+                <td><span class="badge b-green">Paid</span></td>
+              </tr>
+              <tr>
+                <td>Jan 03, 2026</td><td>🌡️ Extreme Heat</td><td>Kothrud, Pune</td>
+                <td>₹820</td><td>60%</td><td><strong>₹492</strong></td>
+                <td><span class="badge b-green">Paid</span></td>
+              </tr>
+              <tr>
+                <td>Dec 12, 2025</td><td>🏭 Hub Closure ★</td><td>Bhiwandi Hub</td>
+                <td>₹950</td><td>100%</td><td><strong>₹950</strong></td>
+                <td><span class="badge b-green">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /page-overview -->
+
+      <!-- ══════════════════════════════════════
+           PAGE 2 — MY POLICY
+           ══════════════════════════════════════ -->
+      <div class="page" id="page-policy">
+
+        <div class="g3" style="margin-bottom:20px">
+          <!-- Current Plan -->
+          <div class="card" style="border:2px solid var(--orange)">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+              <span style="font-size:12px;font-weight:600;color:var(--sub)">CURRENT PLAN</span>
+              <span class="badge b-orange">Active</span>
+            </div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);margin-bottom:6px">🟡 Moderate Risk</div>
+            <div style="font-family:'Sora',sans-serif;font-size:36px;font-weight:700;color:var(--text)">
+              ₹49<span style="font-size:14px;color:var(--sub)">/week</span>
+            </div>
+            <div style="margin:12px 0;color:var(--sub);font-size:12px">Covers up to <strong style="color:var(--text)">₹3,000</strong> per week</div>
+            <div style="font-size:12px;color:var(--sub)">~1.4% of your weekly income</div>
+          </div>
+          <!-- Low Risk -->
+          <div class="card" style="opacity:.7">
+            <div style="font-size:12px;font-weight:600;color:var(--sub);margin-bottom:10px">LOW RISK PLAN</div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4CAF50;margin-bottom:6px">🟢 Low Risk</div>
+            <div style="font-family:'Sora',sans-serif;font-size:36px;font-weight:700;color:var(--text)">
+              ₹29<span style="font-size:14px;color:var(--sub)">/week</span>
+            </div>
+            <div style="margin:12px 0;color:var(--sub);font-size:12px">Covers up to <strong style="color:var(--text)">₹1,800</strong> per week</div>
+            <div style="font-size:12px;color:var(--sub)">~1.1% of income</div>
+          </div>
+          <!-- High Risk -->
+          <div class="card" style="opacity:.7">
+            <div style="font-size:12px;font-weight:600;color:var(--sub);margin-bottom:10px">HIGH RISK PLAN</div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F44336;margin-bottom:6px">🔴 High Risk</div>
+            <div style="font-family:'Sora',sans-serif;font-size:36px;font-weight:700;color:var(--text)">
+              ₹79<span style="font-size:14px;color:var(--sub)">/week</span>
+            </div>
+            <div style="margin:12px 0;color:var(--sub);font-size:12px">Covers up to <strong style="color:var(--text)">₹5,000</strong> per week</div>
+            <div style="font-size:12px;color:var(--sub)">~1.8% of income</div>
+          </div>
+        </div>
+
+        <!-- Premium breakdown -->
+        <div class="card">
+          <div class="card-title">Premium Calculation Breakdown</div>
+          <table class="tbl">
+            <thead><tr><th>Factor</th><th>Value</th><th>Weight</th><th>Impact</th></tr></thead>
+            <tbody>
+              <tr><td>Zone flood risk score</td><td>Moderate (6.2 / 10)</td><td>30%</td><td style="color:var(--amber)">+₹8.40</td></tr>
+              <tr><td>Seasonal multiplier (Mar)</td><td>Pre-monsoon 1.1×</td><td>20%</td><td style="color:var(--amber)">+₹4.20</td></tr>
+              <tr><td>Hub disruption history</td><td>2 closures / 90 days</td><td>20%</td><td style="color:var(--amber)">+₹5.60</td></tr>
+              <tr><td>Worker tenure bonus</td><td>8 months — loyal</td><td>15%</td><td style="color:var(--green)">–₹3.50</td></tr>
+              <tr><td>Block confirmation rate</td><td>94% (high)</td><td>15%</td><td style="color:var(--green)">–₹2.70</td></tr>
+              <tr style="font-weight:600"><td colspan="3">Final Weekly Premium</td><td style="color:var(--orange);font-size:15px">₹49.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /page-policy -->
+
+      <!-- ══════════════════════════════════════
+           PAGE 3 — PAYOUTS
+           ══════════════════════════════════════ -->
+      <div class="page" id="page-payouts">
+
+        <div class="g4" style="margin-bottom:20px">
+          <div class="metric"><div class="metric-label">Total Paid (2025–26)</div><div class="metric-val">₹4,260</div><div class="metric-sub metric-up">6 successful payouts</div></div>
+          <div class="metric"><div class="metric-label">Avg Payout Amount</div><div class="metric-val">₹710</div><div class="metric-sub" style="color:var(--sub)">Per disruption event</div></div>
+          <div class="metric"><div class="metric-label">Avg Payout Time</div><div class="metric-val">16 min</div><div class="metric-sub metric-up">↓ Below 20 min target</div></div>
+          <div class="metric"><div class="metric-label">Fraud Flags</div><div class="metric-val">0</div><div class="metric-sub metric-up">Clean claim record</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">All Payouts</div>
+          <table class="tbl">
+            <thead>
+              <tr><th>Date</th><th>Trigger</th><th>Disruption</th><th>Formula</th><th>Amount</th><th>UPI Ref</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mar 20, 2026</td><td>🌧️ Flood</td><td>52mm rain · 90%</td><td>₹900 × 90% × 1.0</td><td><strong>₹810</strong></td><td>—</td><td>—</td><td><span class="badge b-orange">Processing</span></td></tr>
+              <tr><td>Feb 14, 2026</td><td>🌫️ AQI</td><td>AQI 381 · 55%</td><td>₹850 × 55% × 1.0</td><td><strong>₹467</strong></td><td>UPI2402143891</td><td>14 min</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td>Jan 28, 2026</td><td>🚧 Bandh</td><td>Mobility 12% · 100%</td><td>₹900 × 100% × 1.0</td><td><strong>₹900</strong></td><td>UPI2401289234</td><td>19 min</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td>Jan 03, 2026</td><td>🌡️ Heat</td><td>45°C advisory · 60%</td><td>₹820 × 60% × 1.0</td><td><strong>₹492</strong></td><td>UPI2401039812</td><td>17 min</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td>Dec 12, 2025</td><td>🏭 Hub ★</td><td>Hub closed 6hrs · 100%</td><td>₹950 × 100% × 1.0</td><td><strong>₹950</strong></td><td>UPI2512127641</td><td>12 min</td><td><span class="badge b-green">Paid</span></td></tr>
+              <tr><td>Nov 08, 2025</td><td>🌧️ Flood</td><td>63mm rain · 100%</td><td>₹880 × 100% × 1.0</td><td><strong>₹641</strong></td><td>UPI2511088823</td><td>20 min</td><td><span class="badge b-green">Paid</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /page-payouts -->
+
+      <!-- ══════════════════════════════════════
+           PAGE 4 — LIVE TRIGGERS
+           ══════════════════════════════════════ -->
+      <div class="page" id="page-triggers">
+
+        <div class="alert-box alert-orange">
+          <div class="alert-icon">⚡</div>
+          <div>
+            <div class="alert-title">Trigger #1 currently firing — Flash Flood · Hadapsar, Pune</div>
+            <div class="alert-text">Rainfall at 52mm exceeds 45mm threshold. 3 workers affected. Payouts initiated automatically.</div>
+          </div>
+        </div>
+
+        <!-- Trigger cards rendered by script.js -->
+        <div id="trigger-cards"></div>
+
+      </div><!-- /page-triggers -->
+
+      <!-- ══════════════════════════════════════
+           PAGE 5 — PAYOUT SIMULATOR
+           ══════════════════════════════════════ -->
+      <div class="page" id="page-simulator">
+
+        <div class="g2">
+
+          <!-- Controls -->
+          <div class="card">
+            <div class="card-title">Simulate Disruption Event</div>
+
+            <div style="margin-bottom:14px">
+              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;color:var(--sub)">Trigger Type</label>
+              <select id="sim-trigger" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:'Inter';font-size:13px;color:var(--text)">
+                <option value="flood">🌧️ Flash Flood / Heavy Rain</option>
+                <option value="heat">🌡️ Extreme Heat Advisory</option>
+                <option value="aqi">🌫️ Severe AQI Alert</option>
+                <option value="curfew">🚧 Curfew / Bandh</option>
+                <option value="hub">🏭 Hub / Warehouse Closure ★</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;color:var(--sub)">Worker's Avg Block Rate (₹)</label>
+              <input type="range" id="sim-rate" min="500" max="1200" value="900" step="50" style="width:100%;margin-bottom:4px" />
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--sub)">
+                <span>₹500</span>
+                <span id="rate-val" style="font-weight:600;color:var(--text)">₹900</span>
+                <span>₹1,200</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <label style="font-size:12px;font-weight:600;display:block;margin-bottom:6px;color:var(--sub)">Disruption Severity (%)</label>
+              <input type="range" id="sim-severity" min="30" max="100" value="90" step="5" style="width:100%;margin-bottom:4px" />
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--sub)">
+                <span>30%</span>
+                <span id="sev-val" style="font-weight:600;color:var(--text)">90%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <div style="background:var(--off);border-radius:10px;padding:14px;margin-bottom:14px">
+              <div style="font-size:11px;color:var(--sub);margin-bottom:6px">Calculated Payout</div>
+              <div style="font-family:'Sora',sans-serif;font-size:32px;font-weight:700;color:var(--orange)" id="sim-payout">₹810</div>
+              <div style="font-size:11px;color:var(--sub);margin-top:4px" id="sim-formula">₹900 × 90% × 1.0 = ₹810</div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%" onclick="runSim()">
+              ⚡ Fire Trigger &amp; Simulate Payout
+            </button>
+          </div>
+
+          <!-- Pipeline steps -->
+          <div class="card">
+            <div class="card-title">Payout Pipeline — Live</div>
+
+            <div id="sim-steps">
+              <div class="sim-step" id="step-1"><div class="sim-step-icon">1</div><div class="sim-step-text">Trigger threshold detected by API</div><div class="sim-step-time">T+0:00</div></div>
+              <div class="sim-step" id="step-2"><div class="sim-step-icon">2</div><div class="sim-step-text">Zone polygon validated (5km radius)</div><div class="sim-step-time">T+0:08</div></div>
+              <div class="sim-step" id="step-3"><div class="sim-step-icon">3</div><div class="sim-step-text">Block confirmation checked via Platform API</div><div class="sim-step-time">T+0:15</div></div>
+              <div class="sim-step" id="step-4"><div class="sim-step-icon">4</div><div class="sim-step-text">GPS location cross-validated</div><div class="sim-step-time">T+0:22</div></div>
+              <div class="sim-step" id="step-5"><div class="sim-step-icon">5</div><div class="sim-step-text">Fraud engine — Isolation Forest scoring</div><div class="sim-step-time">T+0:38</div></div>
+              <div class="sim-step" id="step-6"><div class="sim-step-icon">6</div><div class="sim-step-text">Payout amount calculated</div><div class="sim-step-time">T+0:55</div></div>
+              <div class="sim-step" id="step-7"><div class="sim-step-icon">7</div><div class="sim-step-text">Razorpay UPI transfer initiated</div><div class="sim-step-time">T+1:10</div></div>
+              <div class="sim-step" id="step-8"><div class="sim-step-icon">8</div><div class="sim-step-text">WhatsApp notification sent to worker</div><div class="sim-step-time">T+18:00</div></div>
+            </div>
+
+            <div id="sim-result" style="display:none;margin-top:14px;background:#E6F9F4;border:1px solid #9FE1CB;border-radius:10px;padding:14px">
+              <div style="font-size:13px;font-weight:600;color:#027A5B;margin-bottom:4px">✅ Payout Complete</div>
+              <div style="font-size:12px;color:#027A5B" id="sim-result-text">₹810 credited to Arjun's UPI in 18 minutes</div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /page-simulator -->
+
+      <!-- ══════════════════════════════════════
+           PAGE 6 — FRAUD QUEUE
+           ══════════════════════════════════════ -->
+      <div class="page" id="page-fraud">
+
+        <div class="g4" style="margin-bottom:20px">
+          <div class="metric"><div class="metric-label">Claims This Week</div><div class="metric-val">47</div><div class="metric-sub metric-up">↑ Flood event triggered</div></div>
+          <div class="metric"><div class="metric-label">Auto-Approved</div><div class="metric-val">44</div><div class="metric-sub metric-up">93.6% pass rate</div></div>
+          <div class="metric"><div class="metric-label">Flagged for Review</div><div class="metric-val" style="color:var(--amber)">3</div><div class="metric-sub" style="color:var(--amber)">Pending manual check</div></div>
+          <div class="metric"><div class="metric-label">Rejected (Fraud)</div><div class="metric-val" style="color:var(--red)">0</div><div class="metric-sub metric-up">Clean week</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Fraud Review Queue — 3 Flagged Claims</div>
+          <table class="tbl">
+            <thead>
+              <tr><th>Worker ID</th><th>Trigger</th><th>Flag Reason</th><th>Fraud Score</th><th>SHAP Factor</th><th>Claim Amt</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>WRK-8821</strong></td>
+                <td>🌧️ Flood</td>
+                <td><span class="badge b-amber">GPS mismatch</span></td>
+                <td><span style="color:var(--amber);font-weight:700">0.71</span></td>
+                <td style="font-size:11px;color:var(--sub)">Location 12.3km from zone</td>
+                <td>₹900</td>
+                <td style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:5px 10px;font-size:11px" onclick="approveFlag(this)">Approve</button>
+                  <button class="btn" style="padding:5px 10px;font-size:11px;background:#FDECEC;color:#B91C1C;border:none" onclick="rejectFlag(this)">Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>WRK-3392</strong></td>
+                <td>🌧️ Flood</td>
+                <td><span class="badge b-red">Velocity abuse</span></td>
+                <td><span style="color:var(--red);font-weight:700">0.88</span></td>
+                <td style="font-size:11px;color:var(--sub)">3rd claim in 7 days</td>
+                <td>₹850</td>
+                <td style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:5px 10px;font-size:11px" onclick="approveFlag(this)">Approve</button>
+                  <button class="btn" style="padding:5px 10px;font-size:11px;background:#FDECEC;color:#B91C1C;border:none" onclick="rejectFlag(this)">Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>WRK-5517</strong></td>
+                <td>🌧️ Flood</td>
+                <td><span class="badge b-amber">Unconfirmed block</span></td>
+                <td><span style="color:var(--amber);font-weight:700">0.62</span></td>
+                <td style="font-size:11px;color:var(--sub)">Block not confirmed on platform</td>
+                <td>₹780</td>
+                <td style="display:flex;gap:6px">
+                  <button class="btn btn-outline" style="padding:5px 10px;font-size:11px" onclick="approveFlag(this)">Approve</button>
+                  <button class="btn" style="padding:5px 10px;font-size:11px;background:#FDECEC;color:#B91C1C;border:none" onclick="rejectFlag(this)">Reject</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SHAP explainability -->
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">SHAP Explainability — Fraud Score Breakdown (WRK-8821)</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>GPS zone deviation (12.3km)</span><span style="color:var(--red);font-weight:600">+0.42</span></div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:84%;background:var(--red)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Block confirmation rate (86%)</span><span style="color:var(--amber);font-weight:600">+0.18</span></div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:36%;background:var(--amber)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Device fingerprint (unique)</span><span style="color:var(--green);font-weight:600">–0.12</span></div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:24%;background:var(--green)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>Claim history (1st claim)</span><span style="color:var(--green);font-weight:600">–0.08</span></div>
+              <div class="prog-wrap"><div class="prog-fill" style="width:16%;background:var(--green)"></div></div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:8px;display:flex;justify-content:space-between;font-size:13px;font-weight:600">
+              <span>Final Fraud Score</span>
+              <span style="color:var(--amber)">0.71 — Review Required</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /page-fraud -->
+
+      <!-- ══════════════════════════════════════
+           PAGE 7 — ANALYTICS
+           ══════════════════════════════════════ -->
+      <div class="page" id="page-analytics">
+
+        <div class="g4" style="margin-bottom:20px">
+          <div class="metric"><div class="metric-label">Active Policies</div><div class="metric-val">1,284</div><div class="metric-sub metric-up">↑ +142 this week</div></div>
+          <div class="metric"><div class="metric-label">Premiums Collected</div><div class="metric-val">₹62,916</div><div class="metric-sub" style="color:var(--sub)">This week</div></div>
+          <div class="metric"><div class="metric-label">Claims Paid Out</div><div class="metric-val">₹38,420</div><div class="metric-sub" style="color:var(--sub)">This week</div></div>
+          <div class="metric"><div class="metric-label">Loss Ratio</div><div class="metric-val" style="color:var(--green)">61%</div><div class="metric-sub metric-up">↓ Healthy (target &lt;75%)</div></div>
+        </div>
+
+        <div class="g2">
+
+          <!-- Trigger distribution -->
+          <div class="card">
+            <div class="card-title">Trigger Distribution — Last 30 Days</div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🌧️ Flash Flood / Rain</span><span style="font-weight:600">38 events · ₹18,240</span></div>
+                <div class="prog-wrap"><div class="prog-fill" style="width:78%;background:var(--blue)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🌡️ Extreme Heat</span><span style="font-weight:600">12 events · ₹5,640</span></div>
+                <div class="prog-wrap"><div class="prog-fill" style="width:35%;background:var(--orange)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🌫️ Severe AQI</span><span style="font-weight:600">8 events · ₹3,120</span></div>
+                <div class="prog-wrap"><div class="prog-fill" style="width:22%;background:var(--muted)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🚧 Curfew / Bandh</span><span style="font-weight:600">5 events · ₹6,200</span></div>
+                <div class="prog-wrap"><div class="prog-fill" style="width:18%;background:var(--amber)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span>🏭 Hub Closure ★</span><span style="font-weight:600">3 events · ₹5,220</span></div>
+                <div class="prog-wrap"><div class="prog-fill" style="width:12%;background:var(--orange)"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forecast -->
+          <div class="card">
+            <div class="card-title">7-Day Disruption Forecast (Prophet Model)</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--off);border-radius:8px">
+                <div><div style="font-size:12px;font-weight:600">Mumbai — Bhandup</div><div style="font-size:11px;color:var(--sub)">Flood risk · Pre-monsoon</div></div>
+                <div style="text-align:right"><span class="badge b-red">82% risk</span><div style="font-size:10px;color:var(--sub);margin-top:3px">Mar 22–24</div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--off);border-radius:8px">
+                <div><div style="font-size:12px;font-weight:600">Delhi — Okhla</div><div style="font-size:11px;color:var(--sub)">AQI + Heat combined</div></div>
+                <div style="text-align:right"><span class="badge b-amber">64% risk</span><div style="font-size:10px;color:var(--sub);margin-top:3px">Mar 21–23</div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--off);border-radius:8px">
+                <div><div style="font-size:12px;font-weight:600">Bengaluru — Whitefield</div><div style="font-size:11px;color:var(--sub)">Hub disruption predicted</div></div>
+                <div style="text-align:right"><span class="badge b-amber">48% risk</span><div style="font-size:10px;color:var(--sub);margin-top:3px">Mar 25–26</div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--off);border-radius:8px">
+                <div><div style="font-size:12px;font-weight:600">Pune — Hadapsar</div><div style="font-size:11px;color:var(--sub)">Ongoing flood event</div></div>
+                <div style="text-align:right"><span class="badge b-orange">Active</span><div style="font-size:10px;color:var(--sub);margin-top:3px">Now</div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tier table -->
+        <div class="card">
+          <div class="card-title">Premium Tier Distribution — 1,284 Active Policies</div>
+          <table class="tbl">
+            <thead><tr><th>Tier</th><th>Policies</th><th>Weekly Premium</th><th>Total Collected</th><th>Avg Payout</th><th>Loss Ratio</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge b-green">🟢 Low Risk</span></td><td>428</td><td>₹29</td><td>₹12,412</td><td>₹380</td><td style="color:var(--green)">42%</td></tr>
+              <tr><td><span class="badge b-amber">🟡 Moderate</span></td><td>612</td><td>₹49</td><td>₹29,988</td><td>₹680</td><td style="color:var(--green)">58%</td></tr>
+              <tr><td><span class="badge b-red">🔴 High Risk</span></td><td>244</td><td>₹79</td><td>₹19,276</td><td>₹1,120</td><td style="color:var(--amber)">73%</td></tr>
+              <tr style="font-weight:600;background:#F8FAFC"><td>Total</td><td>1,284</td><td>—</td><td>₹61,676</td><td>₹710</td><td style="color:var(--green)">61%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /page-analytics -->
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
